@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Anybody"; src: url("/fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: "Onest"; src: url("/fonts/onest.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* Butter, coral and olive are fields of colour with ink on them, the same in both themes.
+   Everything else switches. */
+:root {
+  color-scheme: light;
+  --ground: #f3f5e6; --card: #ffffff; --ink: #2b3010; --muted: #5f6643; --line: #dce0c6; --well: #eaeed6;
+  --accent: #bf3517; --good: #4c6b12; --trend: #d9482b;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #171b0d; --card: #232813; --ink: #f4f6e4; --muted: #b4ba99; --line: #3b4224; --well: #2f351c;
+  --accent: #ff9b82; --good: #c3d273; --trend: #f0714f;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-ground: var(--ground); --color-card: var(--card); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-line: var(--line); --color-well: var(--well); --color-accent: var(--accent); --color-good: var(--good); --color-trend: var(--trend);
+  --color-butter: #ffd84d; --color-coral: #ff8e70; --color-olive: #b9c46a; --color-plum: #ddb6ea; --color-night: #2b3010; --color-paper: #ffffff;
+  --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anybody", "Arial Black", ui-sans-serif, sans-serif;
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { background: var(--ground); color: var(--ink); font-family: var(--font-sans); -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  body { min-height: 100dvh; line-height: 1.55; overflow-wrap: break-word; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 850; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+  h3 { line-height: 1.15; letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+  button, summary, select, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  .on-colour { color: #2b3010; --ink: #2b3010; --muted: #454c1f; --ground: #ffffff; }
+  .on-night { color: #f4f6e4; --ink: #f4f6e4; }
+  ::selection { background: #ff8e70; color: #2b3010; }
+  dialog { margin: auto; color: inherit; }
+  dialog::backdrop { background: rgb(20 23 8 / 0.6); }
+  input[type="number"]::-webkit-inner-spin-button { appearance: none; }
+}
+
+@utility page { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 2.5rem); }
+@utility display { font-family: var(--font-display); font-weight: 850; letter-spacing: -0.025em; }
+@utility figures { font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+
+/* The headline that is about weight, set in changing font weights. It wobbles once, then holds. */
+@keyframes wobble {
+  0% { font-weight: var(--a); } 25% { font-weight: var(--b); } 50% { font-weight: var(--c); } 75% { font-weight: var(--a); } 100% { font-weight: var(--w); }
+}
+.wobble > span { display: inline-block; font-weight: var(--w); }
+@keyframes pop { from { transform: scale(0.6) rotate(-14deg); opacity: 0; } }
+@keyframes rise { from { transform: translateY(70%); } }
+@keyframes sheet { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .wobble > span { animation: wobble 1.9s cubic-bezier(0.4, 0, 0.3, 1) both; animation-delay: calc(var(--i) * 35ms); }
+  .pop { animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  .rise { animation: rise 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 500ms); }
+  dialog[open] { animation: sheet 0.22s ease-out; }
+}

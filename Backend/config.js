@@ -14,7 +14,7 @@ const schema = z.object({
     PORT: z.coerce.number().int().min(0).default(5000),
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'silent']).default('info'),
     CORS_ORIGINS: list.default(['http://localhost:5173', 'http://localhost:4173']),
-    // Preview deployments, e.g. ^https://weight-mate-[a-z0-9-]+-shubhabha\.vercel\.app$
+    // Preview deployments, e.g. ^https://weight-mate-[a-z0-9-]+-shubhabha[.]vercel[.]app$
     CORS_ORIGIN_REGEX: z.string().optional().transform((s) => (s ? new RegExp(s) : null)),
     IP_REQUESTS_PER_MINUTE: z.coerce.number().int().positive().default(300),
     USER_REQUESTS_PER_MINUTE: z.coerce.number().int().positive().default(120),

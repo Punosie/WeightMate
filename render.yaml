@@ -24,4 +24,4 @@ services:
         value: https://weightmate.vercel.app
       # Preview deployments of this project
       - key: CORS_ORIGIN_REGEX
-        value: ^https://weight-mate-[a-z0-9-]+-shubhabha\.vercel\.app$
+        value: ^https://weight-mate-[a-z0-9-]+-shubhabha[.]vercel[.]app$
