@@ -1,5 +1,5 @@
 # Firebase Auth and Firestore emulators. Needs no Firebase account and no local Java.
-FROM node:24-alpine
+FROM node:26-alpine
 COPY --from=eclipse-temurin:25-jre-alpine /opt/java/openjdk /opt/java
 ENV JAVA_HOME=/opt/java PATH="/opt/java/bin:$PATH"
 RUN npm install -g firebase-tools@16.0.1 && firebase setup:emulators:firestore
