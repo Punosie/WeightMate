@@ -1,38 +1,24 @@
-const express = require('express');
-const cors = require('cors');
-const db = require('./Db/db');
-const userRoutes = require('./Routes/userRoutes');
-const weightRoutes = require('./Routes/weightRoutes');
-const familyRoutes = require('./Routes/familyRoutes');
+import { createApp } from './app.js';
+import config from './config.js';
+import { auth, db } from './src/firestore.js';
+import { logger } from './src/logger.js';
 
-require('dotenv').config();
+// Listing one missing document proves the credentials and the database work, at the cost of one read
+let lastPing = 0;
+const ping = async () => {
+    if (Date.now() - lastPing < 30_000) return;
+    await Promise.race([
+        db.collection('health').limit(1).get(),
+        new Promise((_, reject) => { setTimeout(reject, 5000, new Error('Firestore timed out')).unref(); }),
+    ]);
+    lastPing = Date.now();
+};
 
-const app = express();
-const PORT = process.env.PORT || 8000;
-
-app.use(express.json());
-app.use(cors());
-
-// Default Route
-app.get('/', (req, res) => {
-    res.send('Welcome to the Backend');
+const server = createApp({ auth, ping }).listen(config.PORT, (err) => {
+    if (err) throw err;
+    logger.info({ port: server.address().port }, 'WeightMate API is running');
 });
 
-// Routes
-app.use('/api/user', userRoutes);
-app.use('/api/weight', weightRoutes);
-app.use('/api/family', familyRoutes);
-
-const server = async() => {
-    try{
-        await db();
-        app.listen(PORT, () => {
-            console.log(`Server is running on port ${PORT}`);
-        })
-    } catch(err){
-        console.log(err);
-        process.exit(1);
-    }
+for (const signal of ['SIGTERM', 'SIGINT']) {
+    process.once(signal, () => server.close(() => process.exit(0)));
 }
-
-server();
