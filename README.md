@@ -47,7 +47,7 @@ Each layer has its own [Zod](https://zod.dev) schemas and checks:
 
 ## Run it on your computer
 
-You need Node.js 24 and Docker. No Firebase account is needed, because the emulators run in Docker.
+You need Node.js 26 and Docker. No Firebase account is needed, because the emulators run in Docker.
 
 ```sh
 git clone https://github.com/Punosie/WeightMate.git

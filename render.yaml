@@ -13,7 +13,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
-        value: "24"
+        value: "26"
       - key: NODE_ENV
         value: production
       - key: FIREBASE_PROJECT_ID
