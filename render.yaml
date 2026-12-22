@@ -1,0 +1,27 @@
+# Render Blueprint for the WeightMate API. Firestore is in Singapore too, so keep them together.
+services:
+  - type: web
+    name: weightmate-api
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: Backend
+    branch: main
+    autoDeployTrigger: checksPass
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: FIREBASE_PROJECT_ID
+        value: weightmate001
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false # paste the service account JSON in the Render dashboard
+      - key: CORS_ORIGINS
+        value: https://weightmate.vercel.app
+      # Preview deployments of this project
+      - key: CORS_ORIGIN_REGEX
+        value: ^https://weight-mate-[a-z0-9-]+-shubhabha[.]vercel[.]app$

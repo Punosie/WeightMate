@@ -1,27 +1,6 @@
-import { Box, Button, Heading, Text, VStack } from "@chakra-ui/react";
-import { Helmet } from "react-helmet";
-import { useNavigate } from "react-router";
+import { PublicHeader } from "../components/Public.jsx";
+import { Button, Mate } from "../components/ui.jsx";
 
-const NotFoundPage = () => {
-  const navigate = useNavigate();
-
-  return (
-    <>
-        <Helmet>
-            <title>404 Not Found</title>
-            <meta name="description" content="Page not found." />
-        </Helmet>
-        <Box width="100vw" height="100vh" alignContent="center" justifyItems="center" spaceY={5}>
-            <Heading fontSize={{ base: "2xl", md: "4xl" }} fontWeight="bold">404 - Page Not Found</Heading>
-            <VStack p={6} spaceY={5} textAlign="center" maxW="90%">
-                <Text fontSize={{ base: "sm", md: "md" }}>
-                The page you are looking for might have been removed or is temporarily unavailable.
-                </Text>
-                <Button colorPalette="yellow" variant="outline" rounded="full" size={{ base: "md", md: "lg" }} onClick={() => navigate("/")}>Go to Homepage</Button>
-            </VStack>
-        </Box>
-    </>
-  );
-};
-
-export default NotFoundPage;
+export default function NotFound() {
+  return <div className="on-colour min-h-dvh bg-coral"><PublicHeader /><main id="main" className="page grid justify-items-center gap-5 py-14 text-center"><Mate mate="cat" className="w-48" /><h1 className="text-[clamp(2.8rem,9vw,6rem)]">Nothing on this scale</h1><p className="text-lg">This page doesn't exist, or it has moved.</p><Button to="/" className="bg-night! text-paper!">Go to the home page</Button></main></div>;
+}

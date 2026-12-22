@@ -1,8 +1,9 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import jsconfigPaths from 'vite-jsconfig-paths'
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vitest/config";
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), jsconfigPaths()],
-})
+  plugins: [react(), tailwindcss()],
+  build: { target: "es2023" },
+  test: { include: ["test/**/*.test.js"] },
+});

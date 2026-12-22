@@ -1,0 +1,38 @@
+{
+  "$comment": "The same good and bad examples run against the frontend's and the backend's schemas, so the two cannot drift apart.",
+  "createProfile": {
+    "valid": [
+      { "name": "Meera", "avatar": { "kind": "mate", "mate": "fox", "color": "coral" }, "birthYear": 1994, "heightCm": 164, "unit": "kg", "currentKg": 71.4, "goal": { "type": "lose", "targetKg": 64 }, "today": "2027-01-04", "isAdult": true },
+      { "name": "Arjun", "avatar": { "kind": "initials", "color": "olive" }, "birthYear": 1980, "heightCm": 180.5, "unit": "st", "currentKg": 80, "goal": { "type": "maintain", "targetKg": 80 }, "today": "2028-02-29", "isAdult": true }
+    ],
+    "invalid": [
+      { "name": "", "avatar": { "kind": "initials", "color": "olive" }, "birthYear": 1980, "heightCm": 180, "unit": "kg", "currentKg": 80, "goal": { "type": "lose", "targetKg": 75 }, "today": "2027-01-04", "isAdult": true },
+      { "name": "A", "avatar": { "kind": "photo", "url": "https://example.com/a.png" }, "birthYear": 1980, "heightCm": 180, "unit": "kg", "currentKg": 80, "goal": { "type": "lose", "targetKg": 75 }, "today": "2027-01-04", "isAdult": true },
+      { "name": "A", "avatar": { "kind": "initials", "color": "olive" }, "birthYear": 1980, "heightCm": 180, "unit": "kg", "currentKg": 80, "goal": { "type": "lose", "targetKg": 75 }, "today": "2027-02-30", "isAdult": true },
+      { "name": "A", "avatar": { "kind": "initials", "color": "olive" }, "birthYear": 1980, "heightCm": 180, "unit": "kg", "currentKg": 80, "goal": { "type": "lose", "targetKg": 75 }, "today": "2027-01-04", "isAdult": false },
+      { "name": "A", "avatar": { "kind": "initials", "color": "olive" }, "birthYear": 1980, "heightCm": 180, "unit": "kg", "currentKg": 80, "goal": { "type": "lose", "targetKg": 75 }, "today": "2027-01-04", "isAdult": true, "uid": "someone-else" }
+    ]
+  },
+  "saveWeight": {
+    "valid": [{ "kg": 71.4 }, { "kg": 20, "note": "After the holiday" }],
+    "invalid": [{}, { "kg": "71" }, { "kg": 19.9 }, { "kg": 401 }, { "kg": 70, "extra": 1 }]
+  },
+  "createGroup": {
+    "valid": [{ "name": "The Raos", "kind": "family", "share": "progress" }, { "name": "Gym", "kind": "friends", "share": "checkins" }],
+    "invalid": [{ "name": " ", "kind": "family", "share": "progress" }, { "name": "X", "kind": "work", "share": "progress" }, { "name": "X", "kind": "family", "share": "everything" }]
+  },
+  "groupGoal": {
+    "valid": [{ "type": "checkins", "target": 40, "startDate": "2027-01-01", "endDate": "2027-01-31" }, { "type": "progress", "target": 50, "startDate": "2027-01-01", "endDate": "2027-04-01" }],
+    "invalid": [{ "type": "progress", "target": 101, "startDate": "2027-01-01", "endDate": "2027-01-31" }, { "type": "checkins", "target": 40, "startDate": "2027-01-31", "endDate": "2027-01-01" }, { "type": "checkins", "target": 40, "startDate": "2027-01-01", "endDate": "2027-12-31" }]
+  },
+  "createInvite": {
+    "valid": [{ "type": "link" }, { "type": "email", "email": "meera@example.com" }],
+    "invalid": [{ "type": "sms" }, { "type": "email", "email": "meera" }, { "type": "email" }]
+  },
+  "trend": [
+    { "entries": [], "last": null },
+    { "entries": [["2027-01-01", 80]], "last": 80 },
+    { "entries": [["2027-01-01", 80], ["2027-01-02", 82]], "last": 80.19 },
+    { "entries": [["2027-01-01", 80], ["2027-01-11", 78], ["2027-01-31", 76]], "last": 76.37 }
+  ]
+}

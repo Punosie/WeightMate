@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Browsers never talk to Firestore directly. The API uses the Admin SDK,
+// which these rules do not apply to, and checks every request itself.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

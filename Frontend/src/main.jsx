@@ -1,34 +1,19 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { Provider } from "@/components/ui/provider";
-import { BrowserRouter, Routes, Route } from "react-router";
-import { AuthProvider } from "./contexts/authContext";
-import store from "./redux/store";
-import { Provider as ReduxProvider } from "react-redux";
-import App from "./App.jsx";
-import AuthListener from "./redux/AuthListener";
-import Tracker from "./pages/Tracker";
-import { Toaster } from "@/components/ui/toaster"
-import Stats from "./pages/Stats";
-import UserForm from "./components/UserForm";
-import NotFoundPage from "./pages/NotFound";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
+import "./index.css";
+import AppRoutes from "./routes.jsx";
 
-createRoot(document.getElementById("root")).render(
-    <StrictMode>
-        <ReduxProvider store={store}>
-                <Provider>
-                    <AuthListener />
-                    <Toaster />
-                    <BrowserRouter>
-                        <Routes>
-                            <Route path="/" element={<App />} />
-                            <Route path="/tracker" element={<Tracker />} />
-                            <Route path="/stats" element={<Stats />} />
-                            <Route path="/createUser" element={<UserForm />} />
-                            <Route path="*" element={<NotFoundPage />} />
-                        </Routes>
-                    </BrowserRouter>
-                </Provider>
-        </ReduxProvider>
-    </StrictMode>
-);
+const root = document.getElementById("root");
+const tree = <StrictMode><BrowserRouter><AppRoutes /></BrowserRouter></StrictMode>;
+// Public pages arrive as finished HTML; app pages start empty
+if (root.dataset.page === location.pathname) hydrateRoot(root, tree);
+else { root.replaceChildren(); createRoot(root).render(tree); }
+
+// After a deploy, an open tab may ask for a file that is gone. One reload fetches the new version.
+window.addEventListener("vite:preloadError", (event) => {
+  if (sessionStorage.getItem("wm.reloaded")) return;
+  event.preventDefault();
+  sessionStorage.setItem("wm.reloaded", "1");
+  location.reload();
+});

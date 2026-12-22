@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: Backend/package-lock.json }
+      - run: docker compose up -d --wait
+      - run: cp .env.example .env && npm ci && npm run lint && npm test
+        working-directory: Backend
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: Frontend/package-lock.json }
+      - run: npm ci && npm run lint && npm test && npm run build
+        working-directory: Frontend
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            Backend/package-lock.json
+            Frontend/package-lock.json
+      - run: docker compose up -d --wait
+      - run: cp .env.example .env && npm ci
+        working-directory: Backend
+      - run: cp .env.example .env.local && npm ci && npm run build && npm run test:e2e
+        working-directory: Frontend
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with: { name: playwright-report, path: Frontend/playwright-report, retention-days: 7 }
