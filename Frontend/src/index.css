@@ -35,7 +35,7 @@
   button, summary, select, [role="button"] { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
-  .on-colour { color: #2b3010; --ink: #2b3010; --muted: #454c1f; --ground: #ffffff; }
+  .on-colour { color: #2b3010; --ink: #2b3010; --muted: #454c1f; --ground: #ffffff; --card: #ffffff; --line: #dce0c6; --well: #eaeed6; --trend: #d9482b; }
   .on-night { color: #f4f6e4; --ink: #f4f6e4; }
   ::selection { background: #ff8e70; color: #2b3010; }
   dialog { margin: auto; color: inherit; }
