@@ -54,3 +54,11 @@ test("the slider moves the trend only a little", async ({ page }) => {
   await page.getByRole("slider").fill("3");
   await expect(page.getByText("Your trend moves by +0.2 kg.")).toBeVisible();
 });
+
+test("the sign-in page says what WeightMate is", async ({ page }) => {
+  await page.goto("/app");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/weight tracker/);
+  await expect(page.getByText("Choose what they see")).toBeVisible();
+  await page.getByRole("link", { name: "About WeightMate" }).click();
+  await expect(page.getByRole("heading", { name: "Weight wobbles. Mates don't." })).toBeVisible();
+});

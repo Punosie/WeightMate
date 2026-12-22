@@ -77,7 +77,7 @@ export default function Landing() {
             <Headline />
             <div className="mt-8 grid items-end gap-8 lg:grid-cols-[1fr_1.35fr]">
               <div className="pb-4 lg:pb-14">
-                <p className="max-w-md text-xl">Check in, see where you're really heading, and get there with your family and friends. They only see your weight if you say so.</p>
+                <p className="max-w-md text-xl">WeightMate is the weight tracker you share with family and friends. See where you're really heading and get there together. They only see your weight if you say so.</p>
                 <div className="mt-7 flex flex-wrap items-center gap-3"><Start /><Button look="outline" size="lg" to="/demo">Try the demo</Button></div>
                 <p className="mt-4">Free, with no ads.</p>
               </div>

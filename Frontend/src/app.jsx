@@ -3,8 +3,8 @@ import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-quer
 import { Navigate, Route, Routes, useNavigate, useParams } from "react-router";
 import { SHARE_OPTIONS } from "./components/groupParts.jsx";
 import Shell from "./components/Shell.jsx";
-import SignInButton from "./components/SignIn.jsx";
-import { Button, Choice, Empty, Failure, Loading, Logo, Mate } from "./components/ui.jsx";
+import Welcome from "./components/Welcome.jsx";
+import { Button, Choice, Empty, Failure, Loading, Mate } from "./components/ui.jsx";
 import { previewInvite } from "./lib/api.js";
 import { AppContext, useChange, useMe } from "./lib/data.jsx";
 import { createDemoApi } from "./lib/demo.js";
@@ -32,17 +32,6 @@ const pages = (
   </Route>
 );
 
-function Welcome({ title, text, children }) {
-  return (
-    <main className="on-colour grid min-h-dvh place-content-center justify-items-center gap-5 bg-butter px-6 py-12 text-center">
-      <a href="/" aria-label="WeightMate home"><Logo tile={false} className="size-14" /></a>
-      <h1 className="max-w-2xl text-[clamp(2.4rem,8vw,4.5rem)]">{title}</h1>
-      <p className="max-w-md text-lg">{text}</p>
-      {children}
-    </main>
-  );
-}
-
 const Waking = () => <Loading text="Getting your data. The first visit of the day can take up to a minute." />;
 
 /** Knows who is signed in and has a profile before showing `children`. */
@@ -65,7 +54,7 @@ export function RealApp() {
   const [client] = useState(newClient);
   return (
     <QueryClientProvider client={client}><SessionProvider>
-      <WithPerson signedOut={<Welcome title="Good to see you" text="Sign in to check in, see your trend and catch up with your mates."><SignInButton size="lg" /></Welcome>}><Routes>{pages}</Routes></WithPerson>
+      <WithPerson signedOut={<Welcome title="The weight tracker you share with your people" text="WeightMate shows where your weight is really heading, and lets family and friends cheer you on along the way." />}><Routes>{pages}</Routes></WithPerson>
     </SessionProvider></QueryClientProvider>
   );
 }
@@ -102,7 +91,7 @@ function JoinPage() {
   }
   if (!invite.data) return <Loading text="Opening your invite. This can take up to a minute." />;
   const { invitedBy, groupName } = invite.data;
-  return <WithPerson signedOut={<Welcome title={`${invitedBy ?? "A friend"} saved you a spot`} text={`Join ${groupName} on WeightMate. You decide what they can see, and your weight stays private unless you share it.`}><SignInButton size="lg" /></Welcome>}><Accept code={code} invite={invite.data} /></WithPerson>;
+  return <WithPerson signedOut={<Welcome title={`${invitedBy ?? "A friend"} saved you a spot`} text={`Join ${groupName} on WeightMate, the weight tracker for family and friends. Your weight stays private unless you share it.`} />}><Accept code={code} invite={invite.data} /></WithPerson>;
 }
 
 export function JoinApp() {

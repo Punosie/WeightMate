@@ -7,12 +7,12 @@ const never = () => () => {};
 /** False in the built HTML, then the real answer once the page runs in the browser. */
 export const useReturning = () => useSyncExternalStore(never, wasSignedIn, () => false);
 
-export function PublicHeader() {
+export function PublicHeader({ signIn = true }) {
   const returning = useReturning();
   return (
     <header className="page flex h-20 items-center justify-between gap-3">
       <Link to="/" aria-label="WeightMate home" className="flex items-center gap-2"><Logo tile={false} className="size-10" /><span className="display text-xl max-xs:sr-only">WeightMate</span></Link>
-      <nav aria-label="Main" className="flex items-center gap-1 sm:gap-3"><Button look="quiet" to="/demo" size="sm" className="text-base!">Demo</Button><Button to="/app" size="sm" className="text-base!">{returning ? "Open app" : "Sign in"}</Button></nav>
+      <nav aria-label="Main" className="flex items-center gap-1 sm:gap-3"><Button look="quiet" to={signIn ? "/demo" : "/"} size="sm" className="text-base!">{signIn ? "Demo" : "About WeightMate"}</Button>{signIn && <Button to="/app" size="sm" className="text-base!">{returning ? "Open app" : "Sign in"}</Button>}</nav>
     </header>
   );
 }
