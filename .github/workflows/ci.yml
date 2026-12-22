@@ -51,6 +51,6 @@ jobs:
         working-directory: Backend
       - run: cp .env.example .env.local && npm ci && npm run build && npm run test:e2e
         working-directory: Frontend
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: failure()
         with: { name: playwright-report, path: Frontend/playwright-report, retention-days: 7 }
