@@ -8,12 +8,12 @@
 :root {
   color-scheme: light;
   --ground: #f3f5e6; --card: #ffffff; --ink: #2b3010; --muted: #5f6643; --line: #dce0c6; --well: #eaeed6;
-  --accent: #bf3517; --good: #4c6b12; --trend: #d9482b;
+  --accent: #bf3517; --good: #4c6b12; --trend: #d9482b; --pattern: rgb(95 110 30 / 0.1);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --ground: #171b0d; --card: #232813; --ink: #f4f6e4; --muted: #b4ba99; --line: #3b4224; --well: #2f351c;
-  --accent: #ff9b82; --good: #c3d273; --trend: #f0714f;
+  --accent: #ff9b82; --good: #c3d273; --trend: #f0714f; --pattern: rgb(217 226 140 / 0.065);
 }
 
 @theme inline {
@@ -46,6 +46,10 @@
 @utility page { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: clamp(1.1rem, 4vw, 2.5rem); }
 @utility display { font-family: var(--font-display); font-weight: 850; letter-spacing: -0.025em; }
 @utility figures { font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+
+/* The logo's smile, the wobbly trend and the week's dots, faint enough to read over. */
+.pattern { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--pattern); mask: url("./assets/pattern.svg") center top / 27.5rem, linear-gradient(transparent 4rem, #000 15rem); mask-composite: intersect; }
+@media print, (prefers-contrast: more), (forced-colors: active) { .pattern { display: none; } }
 
 /* The headline that is about weight, set in changing font weights. It wobbles once, then holds. */
 @keyframes wobble {

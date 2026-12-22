@@ -18,6 +18,7 @@ export default function Shell() {
   const items = (style) => tabs.map(([to, label, Icon]) => <NavLink key={to} to={to} end={to === base} className={style}>{Icon ? <Icon aria-hidden className="size-6" /> : face}<span>{label}</span></NavLink>);
   return (
     <>
+      <div aria-hidden className="pattern" />
       <a href="#main" className="sr-only z-50 rounded-full bg-ink px-5 py-3 text-ground focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
       {demo && <div className="on-colour bg-coral"><div className="page flex min-h-12 flex-wrap items-center justify-between gap-x-4 py-1"><p>Demo with sample people</p><Button look="quiet" size="sm" to="/">Get your own</Button></div></div>}
       <header className="page flex h-18 items-center justify-between">
