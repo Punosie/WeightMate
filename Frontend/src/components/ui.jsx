@@ -42,7 +42,7 @@ export function Logo({ className = "size-9", tile = true }) {
 
 /** Just the character, without the coloured circle. */
 export function Mate({ mate, className, style }) {
-  return <svg viewBox="4 2 92 90" aria-hidden className={className} style={style} dangerouslySetInnerHTML={{ __html: mateArt(mate) }} />;
+  return <svg viewBox="4 2 92 90" overflow="visible" aria-hidden className={className} style={style} dangerouslySetInnerHTML={{ __html: mateArt(mate) }} />;
 }
 
 export function Avatar({ avatar, name, className = "size-11" }) {

@@ -21,10 +21,10 @@ const WEIGHTS = [[850, 150, 900, 300], [300, 900, 200, 850], [900, 250, 700, 150
 /** The line about wobbling wobbles once and settles. The line about mates never moves. */
 function Headline() {
   return (
-    <h1 className="text-[clamp(2.75rem,10.6vw,9rem)] leading-[0.92]">
+    <h1 className="text-[clamp(2.75rem,10.6vw,9rem)] leading-[1.04]">
       <span className="sr-only">Weight wobbles. Mates don't.</span>
       <span aria-hidden className="wobble block">
-        {["Weight", "wobbles."].map((word, w) => <span key={word} style={{ animation: "none" }} className="wobble mr-[0.22em] whitespace-nowrap">{[...word].map((letter, i) => { const [a, b, c, hold] = WEIGHTS[(i + w * 2) % 5]; return <span key={i} style={{ "--a": a, "--b": b, "--c": c, "--w": w ? hold : 850, "--i": i + w * 6 }}>{letter}</span>; })}</span>)}
+        {["Weight", "wobbles."].map((word, w) => <span key={word} style={{ animation: "none" }} className="wobble block! whitespace-nowrap">{[...word].map((letter, i) => { const [a, b, c, hold] = WEIGHTS[(i + w * 2) % 5]; return <span key={i} style={{ "--a": a, "--b": b, "--c": c, "--w": w ? hold : 850, "--i": i + w * 6 }}>{letter}</span>; })}</span>)}
       </span>
       <span aria-hidden className="block">Mates don't.</span>
     </h1>
@@ -81,7 +81,7 @@ export default function Landing() {
                 <div className="mt-7 flex flex-wrap items-center gap-3"><Start /><Button look="outline" size="lg" to="/demo">Try the demo</Button></div>
                 <p className="mt-4">Free, with no ads.</p>
               </div>
-              <div aria-hidden className="flex items-end justify-center overflow-hidden lg:justify-end">
+              <div aria-hidden className="flex items-end justify-center overflow-y-clip lg:justify-end">
                 {["koala", "fox", "owl", "bear", "frog"].map((m, i) => <Mate key={m} mate={m} className={`rise -mx-[2.5%] -mb-3 shrink-0 ${["w-[21%]", "w-[27%]", "w-[23%]", "w-[31%]", "w-[19%]"][i]}`} style={{ "--i": i }} />)}
               </div>
             </div>
