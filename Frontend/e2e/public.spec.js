@@ -62,3 +62,10 @@ test("the sign-in page says what WeightMate is", async ({ page }) => {
   await page.getByRole("link", { name: "About WeightMate" }).click();
   await expect(page.getByRole("heading", { name: "Weight wobbles. Mates don't." })).toBeVisible();
 });
+
+test("Sign in on the home page goes straight to Google, then into the app", async ({ page }) => {
+  await page.addInitScript((email) => localStorage.setItem("wm.testUser", email), `header-${crypto.randomUUID()}@example.com`);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Who's checking in?" })).toBeVisible();
+});
