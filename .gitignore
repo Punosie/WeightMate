@@ -7,9 +7,13 @@ test-results/
 .DS_Store
 *.log
 
-# Settings and secrets
+# Settings and secrets: never commit these
+secrets/
 .env
 .env.*
 !.env.example
 *service-account*.json
 *firebase-adminsdk*.json
+*serviceAccount*.json
+*.pem
+*.key
